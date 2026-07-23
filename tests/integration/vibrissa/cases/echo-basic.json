@@ -1,0 +1,16 @@
+{
+  "name": "echo basic",
+  "tool": "echo",
+  "args": {
+    "text": "hello"
+  },
+  "expect": {
+    "$partial": true,
+    "content": [
+      {
+        "type": "text",
+        "text": "hello"
+      }
+    ]
+  }
+}

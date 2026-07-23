@@ -1,0 +1,11 @@
+{
+  "server": {
+    "cmd": "node",
+    "args": ["dist/cli.js"],
+    "cwd": "."
+  },
+  "globs": ["tests/integration/vibrissa/cases/**/*.json"],
+  "concurrency": 1,
+  "timeoutMs": 15000,
+  "failFast": false
+}

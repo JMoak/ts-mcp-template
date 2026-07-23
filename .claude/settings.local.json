@@ -1,4 +1,15 @@
 {
-	"enabledMcpjsonServers": ["ts-mcp-template"],
-	"enableAllProjectMcpServers": true
+  "permissions": {
+    "allow": [
+      "Bash(git -C /c/src/ts-mcp-template log --oneline -5)",
+      "Bash(git -C /c/src/ts-mcp-template status --short)",
+      "Skill(claude-api)",
+      "Bash(npm run *)",
+      "Bash(npm test *)"
+    ]
+  },
+  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [
+    "ts-mcp-template"
+  ]
 }

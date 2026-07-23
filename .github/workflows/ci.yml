@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ts-mcp-template
+    steps:
+      - name: Checkout ts-mcp-template
+        uses: actions/checkout@v7
+        with:
+          path: ts-mcp-template
+
+      - name: Checkout vibrissa (protocol test runner)
+        uses: actions/checkout@v7
+        with:
+          repository: JMoak/vibrissa
+          path: vibrissa
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: ts-mcp-template/package-lock.json
+
+      - name: Build vibrissa
+        working-directory: vibrissa
+        run: |
+          npm ci
+          npm run build
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run linting
+        run: npm run lint
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+      - name: Check build artifacts
+        run: |
+          if [ ! -f "dist/cli.js" ] || [ ! -f "dist/index.js" ]; then
+            echo "Build failed - expected dist/cli.js and dist/index.js"
+            exit 1
+          fi
+          if ls dist/**/*.test.js >/dev/null 2>&1; then
+            echo "Build leaked test files into dist/"
+            exit 1
+          fi
+          echo "Build successful - artifacts created"
+
+      - name: Run MCP protocol tests
+        run: npm run test:mcp

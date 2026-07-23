@@ -1,0 +1,17 @@
+{
+  "name": "echo uppercase",
+  "tool": "echo",
+  "args": {
+    "text": "hello",
+    "uppercase": true
+  },
+  "expect": {
+    "$partial": true,
+    "content": [
+      {
+        "type": "text",
+        "text": "HELLO"
+      }
+    ]
+  }
+}

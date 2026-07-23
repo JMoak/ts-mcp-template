@@ -1,40 +1,66 @@
 {
 	"name": "ts-mcp-template",
-	"version": "0.1.0",
+	"version": "0.2.0",
 	"private": false,
 	"type": "module",
-	"description": "Lightweight TypeScript MCP server template (stdio transport)",
+	"description": "Latest-greatest TypeScript MCP server template: Vitest units, Vibrissa protocol tests, stdio + HTTP",
 	"bin": {
-		"ts-mcp-template": "dist/index.js"
+		"ts-mcp-template": "dist/cli.js"
 	},
 	"main": "dist/index.js",
+	"module": "src/index.ts",
 	"files": [
 		"dist",
 		"README.md",
 		"LICENSE"
 	],
+	"keywords": [
+		"mcp-server",
+		"model-context-protocol",
+		"typescript",
+		"template",
+		"vibrissa"
+	],
+	"author": "Jordan Moak",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/JMoak/ts-mcp-template.git"
+	},
+	"homepage": "https://github.com/JMoak/ts-mcp-template#readme",
+	"bugs": {
+		"url": "https://github.com/JMoak/ts-mcp-template/issues"
+	},
 	"scripts": {
 		"build": "tsc -p tsconfig.json",
 		"clean": "rimraf dist",
 		"lint": "biome lint .",
 		"lint:fix": "biome check --write --unsafe .",
+		"inspector": "npx @modelcontextprotocol/inspector --config .mcp.json --profile ts-mcp-template",
 		"test": "vitest run",
-		"test:ui": "vitest --ui",
-		"inspector": "npx @modelcontextprotocol/inspector --config .mcp.json --profile ts-mcp-template"
+		"test:ui": "vitest run --ui",
+		"test:coverage": "vitest run --coverage",
+		"start:http": "node -e \"process.env.MCP_TRANSPORT='http'; process.env.PORT='8000'; import('./dist/cli.js')\"",
+		"test:mcp": "node ./node_modules/vibrissa/bin/vib-test.js run",
+		"contracts:emit": "tdd-dsl emit --target vibrissa --out-dir tests/integration/vibrissa/cases tests/contracts/echo.tdd",
+		"postinstall": "node ./scripts/ensure-vibrissa-build.cjs"
 	},
 	"engines": {
 		"node": ">=22.0.0"
 	},
+	"overrides": {
+		"@hono/node-server": "^2.0.5"
+	},
 	"dependencies": {
-		"@modelcontextprotocol/sdk": "^1.9.0",
-		"zod": "^4.1.5"
+		"@modelcontextprotocol/sdk": "^1.29.0",
+		"zod": "^4.4.3"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "^2.2.3",
-		"@types/node": "^24.3.1",
-		"@vitest/ui": "^3.2.4",
-		"rimraf": "^6.0.1",
-		"typescript": "^5.9.2",
-		"vitest": "^3.2.4"
+		"@biomejs/biome": "^2.5.5",
+		"@types/node": "^24.13.3",
+		"rimraf": "^6.1.3",
+		"typescript": "^7.0.2",
+		"vibrissa": "file:../vibrissa",
+		"vitest": "^4.1.10"
 	}
 }

@@ -1,0 +1,35 @@
+suite "echo MCP protocol"
+target vibrissa "ts-mcp-template"
+
+case "echo basic":
+  given input:
+    {"text": "hello"}
+  when call "echo"
+  then equals:
+    {
+      "$partial": true,
+      "content": [
+        {
+          "type": "text",
+          "text": "hello"
+        }
+      ]
+    }
+
+case "echo uppercase":
+  given input:
+    {
+      "text": "hello",
+      "uppercase": true
+    }
+  when call "echo"
+  then equals:
+    {
+      "$partial": true,
+      "content": [
+        {
+          "type": "text",
+          "text": "HELLO"
+        }
+      ]
+    }
