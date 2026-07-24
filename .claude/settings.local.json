@@ -5,7 +5,11 @@
       "Bash(git -C /c/src/ts-mcp-template status --short)",
       "Skill(claude-api)",
       "Bash(npm run *)",
-      "Bash(npm test *)"
+      "Bash(npm test *)",
+      "Bash(node -p \"const p=require\\('../vibrissa/package.json'\\); JSON.stringify\\({name:p.name,version:p.version,bin:p.bin,files:p.files,main:p.main,private:p.private,license:p.license}, null, 1\\)\")",
+      "Bash(npm view *)",
+      "Read(//c/src/tdd-dsl/npm/**)",
+      "Bash(node -p \"const p=require\\('../tdd-dsl/npm/package.json'\\); JSON.stringify\\({name:p.name,version:p.version,bin:p.bin},null,1\\)\")"
     ]
   },
   "enableAllProjectMcpServers": true,
